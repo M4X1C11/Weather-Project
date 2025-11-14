@@ -23,7 +23,7 @@ class UserWeatherSeeder extends Seeder
             //  Ispis greške i prekid ako grad postoji
             $this->command->getOutput()->error("Greška: Podaci za grad '{$city}' već postoje u bazi! Molimo unesite drugi grad.");
             return; 
-        }
+        } 
 
     $temperature = $this->command->getOutput()->ask(question: "Unesite temperaturu");
     if($temperature == null)
