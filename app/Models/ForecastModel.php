@@ -9,7 +9,7 @@ class ForecastModel extends Model
 {
     protected $table = "forecast";
 
-    protected $fillable = ['city_id', 'temperature', 'forecast_date'];
+    protected $fillable = ['city_id', 'temperature', 'forecast_date', 'weather_type', 'probability'];
 
  
         public function city()
@@ -19,5 +19,11 @@ class ForecastModel extends Model
 
         }
 
+        public const WEATHERS = [
+        'sunny',
+        'cloudy',
+        'rainy',
+      
+    ];
 
 }

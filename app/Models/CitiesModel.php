@@ -10,4 +10,12 @@ class CitiesModel extends Model
    protected $table= 'cities';
 
    protected $fillable = ['city'];
+
+   public function forecasts(){
+
+      return $this->hasMany(ForecastModel::class, 'city_id', 'id');
+      
+
+
+   }
 }
