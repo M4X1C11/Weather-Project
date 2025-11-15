@@ -13,5 +13,10 @@ class WeatherModel extends Model
     'city', 'temperture'
  ];
 
+ public function city() {
+
+         return $this->hasOne(CitiesModel::class, "id", "city_id");
+
+ }
 
 }

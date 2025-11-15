@@ -1,5 +1,5 @@
-@foreach ($prognoza as $grad => $temperatura)
+@foreach ($prognoza as $weather)
    
-<p>Trenutna temperatura je {{$temperatura}} u gradu {{$grad}}</p>
+<p>Trenutna temperatura je {{$weather->temperature}} u gradu {{$weather->city->name}}</p>
 
 @endforeach
