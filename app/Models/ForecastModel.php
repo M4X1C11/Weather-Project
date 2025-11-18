@@ -23,7 +23,7 @@ class ForecastModel extends Model
         'sunny',
         'cloudy',
         'rainy',
-      
+        'snowy'
     ];
 
 }
