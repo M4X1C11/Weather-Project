@@ -19,7 +19,7 @@ class ForecastsSeeder extends Seeder
 
     foreach ($cities as $city) {
         
-        for ($i = 0; $i < 5; $i++) {
+        for ($i = 0; $i < 15; $i++) {
 
             $weatherType = ForecastModel::WEATHERS[rand(0, 3)]; 
             $probability = null;
@@ -48,7 +48,7 @@ switch ($weatherType) {
                   ForecastModel::create([
                 "city_id"       => $city->id,
                 "temperature"   =>  $temperature, 
-                "forecast_date" => Carbon::now()->addDays(rand(1,30)),
+                "forecast_date" => Carbon::now()->addDays($i),
                 "weather_type"  => $weatherType,
                 "probability"   => $probability
             ]);
