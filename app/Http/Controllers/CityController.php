@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use App\Models\CitiesModel;
 use App\Models\ForecastModel;
+use Illuminate\Support\Facades\Auth;
 
 class CityController extends Controller
 {
@@ -37,7 +38,7 @@ class CityController extends Controller
             'prognoze' => $prognoze 
         ]);
     }
-    public function searchCities(Request $request)
+public function searchCities(Request $request)
 {
     $query = $request->input('city');
 
@@ -49,6 +50,17 @@ class CityController extends Controller
                          ->orderBy('name')
                          ->get();
 
-    return view('city_list', compact('cities', 'query'));
+    
+    $userFavourites = [];
+
+   
+    if (Auth::check()) {
+        $userFavourites = Auth::user()->cityFavourites;
+      
+        $userFavourites = $userFavourites->pluck('city_id')->toArray();
+    }
+
+
+    return view('city_list', compact('cities', 'query', 'userFavourites')); 
 }
 }

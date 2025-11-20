@@ -1,6 +1,36 @@
 @extends('layout') 
 
 @section('content')
+
+ @if(isset($userFavourites) && count($userFavourites) > 0)
+    <div class="search-container mb-4">
+
+        <h1 style="margin-bottom: 15px;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#ff8c00" class="bi bi-star-fill" viewBox="0 0 16 16">
+                <path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.32-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.63.283.95l-3.523 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/>
+            </svg>
+            <span class="align-middle">Favourites</span>
+        </h1>
+
+        @foreach($userFavourites as $fav)
+            @php
+                $ikonica = \App\Http\forecastHelper::getIconByWeatherType(
+                    optional($fav->city->todaysForecast)->weather_type
+                );
+            @endphp
+
+            <p class="text-white" style="font-size: 1.1rem;">
+                <i class="fa-solid {{ $ikonica }}" style="color:#ff8c00; margin-right:6px;"></i>
+                <strong>{{ $fav->city->name }}</strong> — 
+                {{ optional($fav->city->todaysForecast)->temperature ?? '—' }}°C
+            </p>
+        @endforeach
+
+    </div>
+@endif
+
+
+
     <div class="search-container">
         
         <h1>
@@ -37,4 +67,5 @@
         </form>
         
     </div>
+
 @endsection

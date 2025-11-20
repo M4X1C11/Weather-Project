@@ -5,7 +5,10 @@ use App\Http\Controllers\AdminWeatherController;
 use App\Http\Controllers\CityController;
 use App\Http\Controllers\ForecastController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\UserCities;
 use App\Http\Controllers\WeatherController;
+use App\Http\Middleware\AdminCheckMiddleware;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -24,9 +27,18 @@ use Illuminate\Support\Facades\Route;
 
 
 Route::get('/', function () {
-    return view("welcome");
-});
 
+    $userFavourites = [];
+    $user = Auth::user();
+
+    if($user !== null)
+    {
+        $userFavourites = \App\Models\UserCities::where('user_id', $user->id)->get();
+      
+    }
+
+    return view("welcome", compact('userFavourites'));
+});
 Route::get('/about', function () {
     return view('about');
 });
@@ -49,10 +61,6 @@ Route::get("/prognoza", [WeatherController::class, 'index']);
 
 
 
-Route::view("/admin/weather", "admin.weather_index");
-
-Route::post('/admin/weather/update', [AdminWeatherController::class, 'update'])->name("weather.update");
-
 
 
 
@@ -61,13 +69,23 @@ Route::get('/forecast/{name}', [CityController::class, 'showForecast'])->name('c
 Route::get('/search', [CityController::class, 'search'])->name('city.search');
 
 Route::get('/search-results', [CityController::class, 'searchCities'])->name('city.search_results');
-// domaci
-Route::view("/admin/forecasts" , "admin.forecasts_index");
-
-Route::post("/admin/forecasts/create", [AdminForecastsController::class, 'create'])->name('forecast.create');
 
 
 
+//UserCities
+Route::get('/user-cities/favourite/{city}', [UserCities::class, 'favourite'])->name("city.favourite");
+Route::get('/user-cities/unfavourite/{city}', [UserCities::class, 'unfavourite'])->name("city.unfavourite");
+
+Route::get('/forecast/{city:name}', [ForecastController::class, 'index'])->name('forecast.permalink');
+Route::prefix('admin')->middleware(AdminCheckMiddleware::class)->group(function () {
+
+    Route::view('/weather', 'view::admin.weather_index');
+    Route::post('/admin/weather/update', [AdminWeatherController::class, 'update'])->name('weather.update');
+
+    Route::view('/forecasts', 'view::admin.forecast_index');
+    Route::post('/forecasts/create', [AdminForecastsController::class, 'create'])->name('forecasts.create');
+    
+});
 
 
 
