@@ -12,7 +12,7 @@ class TestCommand extends Command
      *
      * @var string
      */
-    protected $signature = 'app:test-command';
+    protected $signature = 'app:test-command {city}';
 
     /**
      * The console command description.
@@ -29,8 +29,25 @@ public function handle()
         // $response = Http::get("https://reqres.in/api/users/2");
         // dd($response->json());
 
-        $response = Http::get("https://api.weatherapi.com/v1/current.json?key=debb9e2079f94aa5b4e101728252811&q=London&aqi=no");
-        
-       dd($response->body());
+
+// $response = Http::get("https://api.weatherapi.com/v1/current.json", [
+//     'key' => "debb9e2079f94aa5b4e101728252811",
+//     'q' => $city,
+//     'aqi' => "no"
+// ]); 
+$response = Http::get("https://api.weatherapi.com/v1/forecast.json", [
+    'key' => env("WEATHER_API_KEY"),
+    'q' => $this->argument('city'),
+    'aqi' => "no",
+    'days' => 1,
+]);
+
+dd($response->body());
+
+
+$jsonResponse = $response->json(); // "JSON" -> Assoc array
+if (isset($jsonResponse['error'])) {
+    $this->output->error($jsonResponse['error']['message']);
+}
     }
 }
