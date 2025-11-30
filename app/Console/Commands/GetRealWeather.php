@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\Models\CitiesModel;
 use App\Models\ForecastModel;
+use App\services\WeatherService;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Http;
 
@@ -45,17 +46,13 @@ if ($dbCity === null) {
 
 
 
-$response = Http::get("https://api.weatherapi.com/v1/forecast.json", [
-    'key' => env("WEATHER_API_KEY"),
-    'q' => $city,
-    'aqi' => "no",
-    'days' => 1,
-]);
+$weatherService = new WeatherService();
+$jsonResponse = $weatherService->getForecast($city);
 
 
 
 
-$jsonResponse = $response->json(); // "JSON" -> Assoc array
+
 if (isset($jsonResponse['error'])) {
     $this->output->error($jsonResponse['error']['message']);
 }
